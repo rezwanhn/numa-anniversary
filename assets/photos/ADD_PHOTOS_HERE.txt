@@ -1,0 +1,1 @@
+Add your own photo files here. See README.txt for how to display them in index.html.

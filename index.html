@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e9e8">
+  <title>For Numa — A Little World of Us</title>
+  <meta name="description" content="A little corner of the internet, made just for Numa, with love from Rezwan.">
+  <style>
+    :root{
+      --ink:#432d36;--muted:#806a73;--rose:#bd7183;--rose-dark:#995365;
+      --cream:#fffaf5;--blush:#f8e9e8;--pink:#f2d3d8;--gold:#c49a62;
+      --line:rgba(115,72,86,.15);--shadow:0 18px 55px rgba(93,53,68,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,250,245,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1100px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase}
+    .navlinks{display:flex;gap:17px;flex-wrap:wrap;justify-content:flex-end}
+    .navlinks a{font:500 .78rem Arial,sans-serif;color:var(--muted);text-decoration:none}
+    .navlinks a:hover{color:var(--rose-dark)}
+    .music{border:1px solid var(--line);background:white;color:var(--rose-dark);border-radius:999px;padding:9px 14px;font:600 .78rem Arial,sans-serif;white-space:nowrap}
+    .hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:75px 22px 90px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 15% 20%,#fff 0,transparent 32%),radial-gradient(ellipse at 85% 75%,#f6dfe2 0,transparent 34%),linear-gradient(135deg,#fffaf5,#f8e9e8)}
+    .hero:before,.hero:after{content:"✿";position:absolute;color:rgba(189,113,131,.22);font-size:clamp(90px,18vw,220px);line-height:1}
+    .hero:before{top:7%;left:4%;transform:rotate(-20deg)}.hero:after{bottom:5%;right:5%;transform:rotate(18deg)}
+    .hero-inner{max-width:760px;position:relative;z-index:1}
+    .eyebrow{font:600 .72rem Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-dark)}
+    h1{font-size:clamp(3.3rem,10vw,7.3rem);font-weight:400;line-height:.98;margin:20px 0;color:#6c4050}
+    h1 em{font-weight:400;color:var(--rose);font-style:italic}
+    .hero p{max-width:540px;margin:24px auto;color:var(--muted);font-size:1.12rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 23px;background:var(--rose);color:white;text-decoration:none;box-shadow:0 9px 24px rgba(189,113,131,.24);font:600 .88rem Arial,sans-serif;transition:.2s}
+    .btn:hover{transform:translateY(-2px);background:var(--rose-dark)}
+    .tiny-note{font:italic .9rem Georgia,serif;color:var(--muted);margin-top:16px}
+    section{padding:82px 20px}
+    .wrap{max-width:1000px;margin:auto}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+    .section-head .eyebrow{margin-bottom:10px}
+    h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:400;line-height:1.1;margin:0 0 13px;color:#6c4050}
+    .section-head p{color:var(--muted);margin:0}
+    .story{background:#fff}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .memory-card{background:var(--cream);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .photo-slot{aspect-ratio:4/3;background:linear-gradient(135deg,#f7e5e5,#f4eee6);display:grid;place-items:center;color:#9b7580;position:relative;overflow:hidden}
+    .photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .photo-slot span{font:600 .75rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    .memory-copy{padding:17px 18px 20px}
+    .memory-copy small{color:var(--rose-dark);font:600 .68rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+    .memory-copy h3{font-size:1.35rem;font-weight:400;margin:6px 0}
+    .memory-copy p{font-size:.92rem;color:var(--muted);margin:0}
+    .reasons{background:linear-gradient(180deg,#fbefee,#fffaf5)}
+    .reason-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .reason{min-height:138px;border:1px solid rgba(189,113,131,.22);border-radius:16px;background:rgba(255,255,255,.78);color:var(--ink);padding:18px 12px;box-shadow:0 8px 22px rgba(93,53,68,.05);transition:.2s}
+    .reason:hover{transform:translateY(-3px)}
+    .reason .num{display:block;font:600 .68rem Arial,sans-serif;letter-spacing:.15em;color:var(--rose);margin-bottom:10px}
+    .reason .front{font-size:1.08rem;font-style:italic}
+    .reason .back{display:none;font-size:.95rem}
+    .reason.open .front{display:none}.reason.open .back{display:block}
+    .letter{background:#fff}
+    .letter-paper{max-width:720px;margin:auto;padding:clamp(25px,6vw,55px);background:#fffdf9;border:1px solid #eadbd5;box-shadow:var(--shadow);position:relative}
+    .letter-paper:before{content:"";position:absolute;inset:10px;border:1px solid rgba(196,154,98,.28);pointer-events:none}
+    .letter-paper p{position:relative;font-size:1.08rem;color:#614b53}
+    .letter-paper .salutation{font-size:1.55rem;font-style:italic;color:#8f5264}
+    .signature{font-size:1.5rem!important;font-style:italic;color:#8f5264!important;text-align:right;margin-top:30px}
+    .future{background:#f8e9e8}
+    .promise-list{max-width:700px;margin:auto;display:grid;gap:12px}
+    .promise{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:17px 20px;display:flex;gap:14px;align-items:flex-start}
+    .promise b{font:600 .72rem Arial,sans-serif;color:var(--rose-dark);letter-spacing:.1em}
+    .promise span{color:#614b53}
+    .final{background:#fff;text-align:center}
+    .envelope-wrap{max-width:620px;margin:auto;padding:38px 24px;border-radius:24px;background:linear-gradient(135deg,#fffaf5,#f9e7e9);border:1px solid var(--line)}
+    .envelope{font-size:4rem;margin-bottom:8px}
+    .secret{display:none;margin:22px auto 0;max-width:480px;color:#704858;font-size:1.2rem;font-style:italic}
+    .secret.show{display:block;animation:fade .7s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:.85rem;background:var(--cream)}
+    .footer-heart{color:var(--rose)}
+    .upload-note{font: .82rem Arial,sans-serif;color:var(--muted);text-align:center;margin-top:22px}
+    @media(max-width:760px){.nav{align-items:flex-start}.navlinks{display:none}.timeline{grid-template-columns:1fr}.reason-grid{grid-template-columns:repeat(2,1fr)}section{padding:65px 17px}.hero{min-height:80vh}}
+    @media(max-width:380px){.reason-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <div class="brand">A little world of us</div>
+      <div class="navlinks">
+        <a href="#story">Our story</a><a href="#reasons">16 reasons</a><a href="#letter">A letter</a><a href="#future">Our future</a>
+      </div>
+      <button class="music" id="musicButton" type="button">♫ Play our song</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">A little anniversary surprise · 16 December</div>
+        <h1>For <em>Numa</em></h1>
+        <p>A tiny corner of the internet, made with a very big amount of love.</p>
+        <a class="btn" href="#story">Come inside, my love <span>♡</span></a>
+        <div class="tiny-note">Made with love, by Rezwan.</div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Chapter one</div>
+          <h2>Our little collection of moments</h2>
+          <p>Some of my favourite memories have one thing in common: you were there.</p>
+        </div>
+        <div class="timeline">
+          <article class="memory-card">
+            <div class="photo-slot"><span>Add your first photo</span></div>
+            <div class="memory-copy"><small>The beginning</small><h3>Where it all started</h3><p>Every lovely story has a first page. This is ours.</p></div>
+          </article>
+          <article class="memory-card">
+            <div class="photo-slot"><span>Add a favourite memory</span></div>
+            <div class="memory-copy"><small>A favourite moment</small><h3>One for the memory book</h3><p>A moment I wish I could pause and keep forever.</p></div>
+          </article>
+          <article class="memory-card">
+            <div class="photo-slot"><span>Add a recent photo</span></div>
+            <div class="memory-copy"><small>Still choosing you</small><h3>And the story continues</h3><p>My favourite part is that we still have so much ahead of us.</p></div>
+          </article>
+        </div>
+        <p class="upload-note">Personalise these three spaces by replacing the sample images in the instructions.</p>
+      </div>
+    </section>
+
+    <section class="reasons" id="reasons">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Chapter two</div>
+          <h2>16 little reasons I love you</h2>
+          <p>Tap each card. There are sixteen, and I could keep going.</p>
+        </div>
+        <div class="reason-grid" id="reasonGrid"></div>
+      </div>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Chapter three</div>
+          <h2>A letter for you</h2>
+          <p>Not everything fits into a text message.</p>
+        </div>
+        <div class="letter-paper">
+          <p class="salutation">My dearest Numa,</p>
+          <p>Happy anniversary, my love.</p>
+          <p>Sometimes I wonder how I got so lucky to have you in my life. We've had beautiful moments, silly moments, challenging days and memories I wish I could relive over and over again.</p>
+          <p>I know I'm not perfect, and I know I don't always express everything I feel. But I hope you never doubt how much you mean to me.</p>
+          <p>Thank you for being my partner, my best friend and my favourite person to annoy. If I could go back and choose again, I'd still choose you.</p>
+          <p>I don't know exactly what the future holds for us, but I know one thing: I want to experience it with you. More adventures, more laughter, more little everyday moments together.</p>
+          <p>Here's to another year of us. I love you. Always.</p>
+          <p class="signature">Yours, Rezwan ♡</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="future" id="future">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Chapter four</div>
+          <h2>A few promises for our next chapter</h2>
+          <p>Nothing grand or impossible. Just little things I want to keep choosing, with you.</p>
+        </div>
+        <div class="promise-list">
+          <div class="promise"><b>01</b><span>I'll keep making time for us, even when life gets busy.</span></div>
+          <div class="promise"><b>02</b><span>I'll keep finding little ways to make you laugh.</span></div>
+          <div class="promise"><b>03</b><span>I'll keep choosing patience, kindness and teamwork — especially on the difficult days.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">One last thing</div>
+          <h2>There's a little note for you</h2>
+          <p>Because every good surprise deserves a final little secret.</p>
+        </div>
+        <div class="envelope-wrap">
+          <div class="envelope">💌</div>
+          <button class="btn" id="secretButton" type="button">Open your last surprise</button>
+          <p class="secret" id="secretMessage">Numa, if I had to write our story all over again, I'd still want you on every page. Thank you for being my favourite part of it. Here's to all the chapters we haven't lived yet. I love you. — Rezwan ♡</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made for Numa, with love from Rezwan <span class="footer-heart">♥</span></footer>
+
+  <!-- Add your own MP3 at assets/music/our-song.mp3, then keep this source. -->
+  <audio id="ourSong" loop preload="none">
+    <source src="assets/music/our-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const reasons = [
+      "Your smile makes an ordinary day feel special.",
+      "You make me laugh, sometimes when I least expect it.",
+      "I love the little things that make you uniquely you.",
+      "You make even quiet moments feel full.",
+      "You're my favourite person to share good news with.",
+      "I love our silly conversations and inside jokes.",
+      "You make a place feel like home.",
+      "I admire the way you care about the people you love.",
+      "You make life's little adventures better.",
+      "I love that we can be completely ourselves together.",
+      "You remind me that the best things are often simple.",
+      "I love making memories with you.",
+      "You make me want to keep growing.",
+      "Even the everyday feels brighter with you in it.",
+      "I still get excited about all the things we'll do together.",
+      "After everything, I'd still choose you. Every time."
+    ];
+    const grid = document.getElementById('reasonGrid');
+    reasons.forEach((reason, i) => {
+      const card = document.createElement('button');
+      card.className = 'reason';
+      card.type = 'button';
+      card.setAttribute('aria-expanded', 'false');
+      card.innerHTML = `<span class="num">REASON ${String(i+1).padStart(2,'0')}</span><span class="front">Tap to reveal ♡</span><span class="back">${reason}</span>`;
+      card.addEventListener('click', () => {
+        card.classList.toggle('open');
+        card.setAttribute('aria-expanded', card.classList.contains('open') ? 'true' : 'false');
+      });
+      grid.appendChild(card);
+    });
+
+    const music = document.getElementById('ourSong');
+    const musicButton = document.getElementById('musicButton');
+    musicButton.addEventListener('click', async () => {
+      if (music.paused) {
+        try { await music.play(); musicButton.textContent = 'Ⅱ Pause our song'; }
+        catch { alert('Add your MP3 as assets/music/our-song.mp3 first, then refresh the page.'); }
+      } else { music.pause(); musicButton.textContent = '♫ Play our song'; }
+    });
+    document.getElementById('secretButton').addEventListener('click', () => {
+      document.getElementById('secretMessage').classList.add('show');
+      document.getElementById('secretButton').textContent = 'A little note, just for you ♡';
+    });
+  </script>
+</body>
+</html>
